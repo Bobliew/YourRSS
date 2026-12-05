@@ -1,0 +1,9 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://desk.example/research/">
+  <title>Lab</title><id>urn:test:lab</id><updated>2026-12-04T12:34:56Z</updated>
+  <entry>
+    <title>Research update</title><id>urn:test:story/1</id>
+    <link rel="self" href="entry.xml"/><link rel="alternate" href="paper"/>
+    <summary type="html">&lt;p&gt;Read &amp;amp; compare.&lt;/p&gt;</summary>
+    <published>2026-12-03T07:10:00Z</published><updated>2026-12-04T10:00:00Z</updated>
+  </entry>
+</feed>

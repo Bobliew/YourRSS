@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Test desk</title><link>https://desk.example/</link><description>Feed fixture</description>
+    <item>
+      <title>  市场 &amp; energy </title>
+      <link>https://desk.example/reports/1</link>
+      <pubDate>Fri, 04 Dec 2026 15:01:22 +0800</pubDate>
+      <content:encoded><![CDATA[<p>市场 &amp; energy</p><script>hidden()</script><p>新闻</p>]]></content:encoded>
+    </item>
+    <item><title>Duplicate delivery</title><link>https://desk.example/reports/1</link></item>
+    <item><title>Undated</title><guid isPermaLink="true">https://desk.example/reports/2</guid></item>
+    <item><title>Unsafe</title><link>javascript:alert(1)</link></item>
+  </channel>
+</rss>
