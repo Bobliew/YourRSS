@@ -1,0 +1,14 @@
+{
+  "feeds": [
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Blog",
+      "category": "AI",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "site": "https://huggingface.co/blog",
+      "accessPrice": "Public feed",
+      "reuse": "Check the rights on individual articles.",
+      "termsUrl": "https://huggingface.co/terms-of-service"
+    }
+  ]
+}

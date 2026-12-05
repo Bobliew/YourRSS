@@ -1,0 +1,277 @@
+{
+  "feeds": [
+    {
+      "id": "fxstreet",
+      "name": "FXStreet · 市场快讯",
+      "category": "财经市场",
+      "url": "https://xml.fxstreet.com/news/forex-news/index.xml",
+      "site": "https://www.fxstreet.com/news",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "企业分发按许可约定平台、语言和用途，向 FXStreet 询价。",
+      "termsUrl": "https://docs.fxstreet.com/faq/"
+    },
+    {
+      "id": "wallstreetcn",
+      "name": "华尔街见闻 · 文章",
+      "category": "财经市场",
+      "url": "https://dedicated.wallstreetcn.com/rss.xml",
+      "site": "https://wallstreetcn.com",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "文章转载须获授权，价格未公布。VSNews 已观察样本多为该媒体的快讯。"
+    },
+    {
+      "id": "panews-flash",
+      "name": "PANews · 快讯",
+      "category": "加密资产",
+      "url": "https://www.panewslab.com/rss.xml?lang=zh&type=NEWS",
+      "site": "https://www.panewslab.com/zh/newsflash",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用须取得 PANews 或作者单独授权，费用询价。",
+      "termsUrl": "https://www.panewslab.com/zh/user-agreement"
+    },
+    {
+      "id": "panews-articles",
+      "name": "PANews · 文章",
+      "category": "加密资产",
+      "url": "https://www.panewslab.com/rss.xml?lang=zh&type=NORMAL",
+      "site": "https://www.panewslab.com/zh",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用须取得 PANews 或作者单独授权，费用询价。",
+      "termsUrl": "https://www.panewslab.com/zh/user-agreement"
+    },
+    {
+      "id": "techflow",
+      "name": "深潮 TechFlow",
+      "category": "加密资产",
+      "url": "https://www.techflowpost.com/rss/v2/feed.xml?lang=zh-CN&type=all&topic=all&tag=all",
+      "site": "https://www.techflowpost.com/rss",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用转载条件和报价待确认，外链稿件另核原作者权利。"
+    },
+    {
+      "id": "oilprice",
+      "name": "OilPrice · 能源市场",
+      "category": "财经市场",
+      "url": "https://oilprice.com/rss/main",
+      "site": "https://oilprice.com",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业转载须先取得书面许可，未公布统一价格。",
+      "termsUrl": "https://oilprice.com/terms-and-conditions"
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch · AI",
+      "category": "科技与 AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "site": "https://techcrunch.com/category/artificial-intelligence/",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 原样展示须署名、链接原文且不得插入广告。翻译或改写另核授权和价格。",
+      "termsUrl": "https://techcrunch.com/rss-terms-of-use/"
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch · 科技",
+      "category": "科技与 AI",
+      "url": "https://techcrunch.com/feed/",
+      "site": "https://techcrunch.com",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 原样展示须署名、链接原文且不得插入广告。翻译或改写另核授权和价格。",
+      "termsUrl": "https://techcrunch.com/rss-terms-of-use/"
+    },
+    {
+      "id": "theverge-ai",
+      "name": "The Verge · AI",
+      "category": "科技与 AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "site": "https://www.theverge.com/ai-artificial-intelligence",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业转载须取得书面许可，向出版方授权团队询价。",
+      "termsUrl": "https://www.voxmedia.com/licensing/"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face · 博客",
+      "category": "科技与 AI",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "site": "https://huggingface.co/blog",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "按单篇作者与作品许可核对商业复用条件，费用依作品而定。",
+      "termsUrl": "https://huggingface.co/terms-of-service"
+    },
+    {
+      "id": "aihot",
+      "name": "AIHOT · 精选",
+      "category": "科技与 AI",
+      "url": "https://aihot.news/feed.xml",
+      "site": "https://aihot.news",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "个人非商业及组织内部使用免费。对外商用、客户交付或公开镜像须先取得书面授权，费用询价。",
+      "termsUrl": "https://aihot.news/terms"
+    },
+    {
+      "id": "aihot-all",
+      "name": "AIHOT · 全部动态",
+      "category": "科技与 AI",
+      "url": "https://aihot.news/feed/all.xml",
+      "site": "https://aihot.news",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "个人非商业及组织内部使用免费。对外商用、客户交付或公开镜像须先取得书面授权，费用询价。",
+      "termsUrl": "https://aihot.news/terms"
+    },
+    {
+      "id": "bbc-chinese",
+      "name": "BBC · 中文",
+      "category": "国际新闻",
+      "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+      "site": "https://www.bbc.com/zhongwen/trad",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业新闻供稿和转载须洽 BBC Studios 授权，费用询价。",
+      "termsUrl": "https://www.bbcstudios.com/distribution"
+    },
+    {
+      "id": "bbc-world",
+      "name": "BBC · 国际",
+      "category": "国际新闻",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "site": "https://www.bbc.com/news/world",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业新闻供稿和转载须洽 BBC Studios 授权，费用询价。",
+      "termsUrl": "https://www.bbcstudios.com/distribution"
+    },
+    {
+      "id": "bbc-sport",
+      "name": "BBC · 体育",
+      "category": "体育",
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+      "site": "https://www.bbc.com/sport",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业新闻供稿和转载须洽 BBC Studios 授权，费用询价。",
+      "termsUrl": "https://www.bbcstudios.com/distribution"
+    },
+    {
+      "id": "dw-chinese",
+      "name": "德国之声 · 中文",
+      "category": "国际新闻",
+      "url": "https://rss.dw.com/rdf/rss-chi-all",
+      "site": "https://www.dw.com/zh/",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "普通中文 RSS 的商用许可和报价待确认。GNS 的免费合作条款仅适用于指定稿件。",
+      "termsUrl": "https://amp.dw.com/en/about-gns/a-65945240"
+    },
+    {
+      "id": "npr-politics",
+      "name": "NPR · 政治",
+      "category": "国际新闻",
+      "url": "https://feeds.npr.org/1014/rss.xml",
+      "site": "https://www.npr.org/sections/politics/",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 供个人非商业使用。商业转载须书面授权，费用询价。",
+      "termsUrl": "https://www.npr.org/about-npr/179881519/rights-and-permissions-information"
+    },
+    {
+      "id": "guardian-politics",
+      "name": "卫报 · 政治",
+      "category": "国际新闻",
+      "url": "https://www.theguardian.com/politics/rss",
+      "site": "https://www.theguardian.com/politics",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 供个人非商业使用。对外商业发布须另洽许可，费用询价。",
+      "termsUrl": "https://www.theguardian.com/help/terms-of-service"
+    },
+    {
+      "id": "guardian-world",
+      "name": "卫报 · 国际",
+      "category": "国际新闻",
+      "url": "https://www.theguardian.com/world/rss",
+      "site": "https://www.theguardian.com/world",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 供个人非商业使用。对外商业发布须另洽许可，费用询价。",
+      "termsUrl": "https://www.theguardian.com/help/terms-of-service"
+    },
+    {
+      "id": "guardian-business",
+      "name": "卫报 · 商业",
+      "category": "财经市场",
+      "url": "https://www.theguardian.com/business/rss",
+      "site": "https://www.theguardian.com/business",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 供个人非商业使用。对外商业发布须另洽许可，费用询价。",
+      "termsUrl": "https://www.theguardian.com/help/terms-of-service"
+    },
+    {
+      "id": "guardian-sport",
+      "name": "卫报 · 体育",
+      "category": "体育",
+      "url": "https://www.theguardian.com/sport/rss",
+      "site": "https://www.theguardian.com/sport",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 供个人非商业使用。对外商业发布须另洽许可，费用询价。",
+      "termsUrl": "https://www.theguardian.com/help/terms-of-service"
+    },
+    {
+      "id": "scmp-business",
+      "name": "南华早报 · 商业",
+      "category": "财经市场",
+      "url": "https://www.scmp.com/rss/92/feed",
+      "site": "https://www.scmp.com/business",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业转载须取得书面授权，按使用内容、范围及期限向 SCMP 询价。",
+      "termsUrl": "https://enterprise.scmp.com/licensing"
+    },
+    {
+      "id": "scmp-hk-economy",
+      "name": "南华早报 · 香港经济",
+      "category": "财经市场",
+      "url": "https://www.scmp.com/rss/318210/feed",
+      "site": "https://www.scmp.com/news/hong-kong/hong-kong-economy",
+      "scope": "直接来源",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业转载须取得书面授权，按使用内容、范围及期限向 SCMP 询价。",
+      "termsUrl": "https://enterprise.scmp.com/licensing"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "律动 BlockBeats",
+      "reason": "旧版公开 RSS 在本机未能建立连接。现行官方 RSS 接口要求 API key。"
+    },
+    {
+      "name": "AI 工具集（ai-bot.cn）",
+      "reason": "官网的 RSS 地址明确返回「Feed已经关闭」，每日 AI 快讯页面未找到公开订阅源。"
+    },
+    {
+      "name": "Perplexity Discover",
+      "reason": "官方提供网页和应用内的 Discover 新闻流，尚未核实可匿名订阅的官方 RSS。"
+    },
+    {
+      "name": "X / Twitter",
+      "reason": "尚未核实公开账号动态的官方匿名 RSS。官方 X API 需开发者凭据。"
+    },
+    {
+      "name": "微信公众号",
+      "reason": "尚未核实可跨公众号匿名订阅文章的官方 RSS。"
+    }
+  ]
+}

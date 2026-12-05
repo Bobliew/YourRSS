@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yourrss": {
+      "command": "yourrss",
+      "args": ["mcp"]
+    }
+  }
+}

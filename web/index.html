@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#132f2c" />
+    <meta name="color-scheme" content="light" />
+    <title>YourRSS · 新闻收件箱</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要内容</a>
+    <div class="shell">
+      <aside class="rail">
+        <a class="brand" href="#news" aria-label="YourRSS 首页"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span
+          ><span>YourRSS</span></a
+        >
+        <nav class="nav" aria-label="主导航">
+          <a href="#news" data-nav="news" aria-current="page"
+            ><i class="icon inbox" aria-hidden="true"></i>新闻流</a
+          >
+          <a href="#sources" data-nav="sources"><i class="icon layers" aria-hidden="true"></i>订阅源</a>
+          <a href="#agents" data-nav="agents"><i class="icon terminal" aria-hidden="true"></i>Agent 接入</a>
+        </nav>
+        <section class="topic-nav" aria-label="按主题浏览">
+          <h2>主题频道</h2>
+          <div id="topic-nav"></div>
+        </section>
+        <div class="rail-footer">
+          <span class="lamp" id="service-lamp"></span>
+          <div><strong id="service-text">正在连接</strong><small id="host"></small></div>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <header class="hero">
+          <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hero-content">
+            <div class="edition"><i aria-hidden="true"></i><span id="edition"></span></div>
+            <h1 id="title">新闻收件箱</h1>
+            <div class="hero-controls">
+              <span id="sync">正在读取本机记录</span
+              ><button type="button" id="refresh">
+                <i class="icon rotate" aria-hidden="true"></i><span>刷新订阅</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <div id="notice" class="notice" role="alert" hidden></div>
+        <section id="news-view" data-view="news" aria-label="新闻流">
+          <div class="metrics">
+            <div>
+              <span class="metric-label"><i class="icon layers" aria-hidden="true"></i>订阅频道</span
+              ><strong id="metric-sources">—</strong>
+            </div>
+            <div>
+              <span class="metric-label"><i class="icon pages" aria-hidden="true"></i>已收录条目</span
+              ><strong id="metric-articles">—</strong>
+            </div>
+            <div>
+              <span class="metric-label"><i class="icon pulse" aria-hidden="true"></i>正常频道</span
+              ><strong id="metric-healthy">—</strong>
+            </div>
+          </div>
+          <div class="section-head">
+            <h2 id="news-title">最新报道</h2>
+            <span id="news-count" class="count" role="status"></span>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><i class="icon magnify" aria-hidden="true"></i
+              ><input
+                id="query"
+                type="search"
+                aria-label="搜索新闻标题或摘要"
+                placeholder="搜索新闻标题或摘要…"
+                autocomplete="off"
+              /><kbd aria-hidden="true">/</kbd></label
+            >
+            <label class="select-wrap mobile-topics"
+              ><select id="topic-select" aria-label="筛选新闻主题"></select
+            ></label>
+            <label class="select-wrap"
+              ><select id="source-select" aria-label="筛选订阅源">
+                <option value="">全部订阅源</option>
+              </select></label
+            >
+          </div>
+          <div id="active-filters" class="active-filters" hidden>
+            <span id="filter-description"></span
+            ><button class="quiet" id="clear-filters" type="button">清除筛选 ×</button>
+          </div>
+          <div id="stories" class="stories" aria-busy="true"></div>
+          <button class="more" type="button" id="more" hidden>加载更多报道 ↓</button>
+        </section>
+        <section data-view="sources" id="sources-view" aria-label="订阅源目录" hidden>
+          <div class="section-head">
+            <h2>订阅频道</h2>
+            <span id="directory-count" class="count" role="status"></span>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><i class="icon magnify" aria-hidden="true"></i
+              ><input
+                id="dir-query"
+                type="search"
+                aria-label="搜索频道或主题"
+                placeholder="搜索频道或主题…"
+                autocomplete="off"
+              /><kbd aria-hidden="true">/</kbd></label
+            >
+            <label class="select-wrap"
+              ><select id="dir-status" aria-label="筛选抓取状态">
+                <option value="">全部状态</option>
+                <option value="ok">正常</option>
+                <option value="pending">待抓取</option>
+                <option value="empty">暂无条目</option>
+                <option value="error">读取失败</option>
+                <option value="excluded">未接入</option>
+              </select></label
+            >
+          </div>
+          <div id="directory"></div>
+        </section>
+        <section data-view="agents" id="agents-view" aria-label="Agent 接入方法" hidden>
+          <article class="connect-card">
+            <div class="connect-heading">
+              <i class="icon terminal" aria-hidden="true"></i>
+              <h2>MCP 客户端</h2>
+            </div>
+            <p id="mcp-intro">
+              将以下配置加入支持 stdio 的 Agent 客户端。请确保客户端能在 PATH 中找到 yourrss，或将 command
+              改为可执行文件的完整路径。
+            </p>
+            <div class="codebox">
+              <div>
+                <span>JSON · MCP CONFIG</span
+                ><button class="copy" type="button" data-copy="mcp-config">复制配置</button>
+              </div>
+              <pre id="mcp-config"></pre>
+            </div>
+            <p>
+              首次使用可调用 <code>refresh_feeds</code> 抓取订阅，再用 <code>search_news</code> 检索或用
+              <code>get_article</code> 读取条目。
+            </p>
+          </article>
+          <article class="connect-card">
+            <div class="connect-heading">
+              <i class="icon layers" aria-hidden="true"></i>
+              <h2>HTTP API</h2>
+            </div>
+            <p>
+              本地服务运行时，可用任意 HTTP 客户端读取 JSON 新闻。使用 q、category 或 source 筛选，并用返回的
+              nextCursor 继续翻页。
+            </p>
+            <div class="codebox">
+              <div>
+                <span>SHELL · HTTP</span
+                ><button class="copy" type="button" data-copy="http-code">复制命令</button>
+              </div>
+              <pre id="http-code"></pre>
+            </div>
+            <p>
+              <a href="/openapi.json" target="_blank" rel="noopener noreferrer">查看 OpenAPI 接口定义 ↗</a>
+            </p>
+          </article>
+          <article class="connect-card">
+            <div class="connect-heading">
+              <i class="icon pages" aria-hidden="true"></i>
+              <h2>命令行</h2>
+            </div>
+            <div class="codebox">
+              <div>
+                <span>SHELL · CLI</span
+                ><button class="copy" type="button" data-copy="cli-code">复制命令</button>
+              </div>
+              <pre id="cli-code">yourrss news --limit 5</pre>
+            </div>
+          </article>
+          <span id="copy-status" class="sr" role="status"></span>
+        </section>
+        <footer>YourRSS <span>·</span> 时间均为北京时间（UTC+8）</footer>
+      </main>
+    </div>
+  </body>
+</html>

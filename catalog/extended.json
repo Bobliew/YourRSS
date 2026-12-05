@@ -1,0 +1,504 @@
+{
+  "feeds": [
+    {
+      "id": "wsj-markets",
+      "name": "华尔街日报 · 市场",
+      "category": "财经市场",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "site": "https://www.wsj.com/finance",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业转载须取得 Dow Jones 许可，费用询价。",
+      "termsUrl": "https://www.djreprints.com/menu/other-services/"
+    },
+    {
+      "id": "nikkei-asia",
+      "name": "Nikkei Asia",
+      "category": "财经市场",
+      "url": "https://asia.nikkei.com/rss/feed/nar",
+      "site": "https://asia.nikkei.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "仅供个人非商业阅读标题和链接。公开转载或再分发须另洽授权，费用询价。",
+      "termsUrl": "https://info.asia.nikkei.com/rss"
+    },
+    {
+      "id": "bloomberg-markets",
+      "name": "Bloomberg · 市场",
+      "category": "财经市场",
+      "url": "https://feeds.bloomberg.com/markets/news.rss",
+      "site": "https://www.bloomberg.com/markets",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "企业供稿或再分发须取得许可，按内容和用途询价。",
+      "termsUrl": "https://bloomberg.com/distribution"
+    },
+    {
+      "id": "ft-markets",
+      "name": "Financial Times · 市场",
+      "category": "财经市场",
+      "url": "https://www.ft.com/markets?format=rss",
+      "site": "https://www.ft.com/markets",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业再发布须签内容许可合同，按使用范围询价。",
+      "termsUrl": "https://legal.ft.com/wp-content/uploads/2022/07/Republishing-Terms-26-Aug-2022.pdf"
+    },
+    {
+      "id": "nasdaq-markets",
+      "name": "Nasdaq · 市场",
+      "category": "财经市场",
+      "url": "https://www.nasdaq.com/feed/rssoutbound?category=Markets",
+      "site": "https://www.nasdaq.com/market-activity",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "本站接入的是市场新闻。新闻的商业转载授权和报价待确认。"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI 新闻",
+      "category": "科技与 AI",
+      "url": "https://openai.com/news/rss.xml",
+      "site": "https://openai.com/news/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "OpenAI 新闻稿须按具体内容核实商业复用许可和报价。"
+    },
+    {
+      "id": "bair",
+      "name": "伯克利 BAIR 研究博客",
+      "category": "科技与 AI",
+      "url": "https://bair.berkeley.edu/blog/feed.xml",
+      "site": "https://bair.berkeley.edu/blog/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "权利归文章作者。翻译应联系作者并抄送编辑部，商业转载价未公布。",
+      "termsUrl": "https://bair.berkeley.edu/blog/about/"
+    },
+    {
+      "id": "sky",
+      "name": "Sky 治理论坛",
+      "category": "加密资产",
+      "url": "https://forum.skyeco.com/latest.rss",
+      "site": "https://forum.skyeco.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "论坛帖子须按作者权利及平台条款核实，商业复用价未公布。",
+      "termsUrl": "https://forum.skyeco.com/tos"
+    },
+    {
+      "id": "coindesk",
+      "name": "CoinDesk",
+      "category": "加密资产",
+      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "site": "https://www.coindesk.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业复制、修改、转载或分发须先取得书面同意，价格未公布。",
+      "termsUrl": "https://www.coindesk.com/terms"
+    },
+    {
+      "id": "cointelegraph",
+      "name": "Cointelegraph",
+      "category": "加密资产",
+      "url": "https://cointelegraph.com/rss",
+      "site": "https://cointelegraph.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业再分发、建立独立内容管线和 AI 使用须先取得书面授权，价格未公布。",
+      "termsUrl": "https://cointelegraph.com/terms-and-privacy"
+    },
+    {
+      "id": "unchained",
+      "name": "Unchained",
+      "category": "加密资产",
+      "url": "https://unchainedcrypto.com/feed/",
+      "site": "https://unchainedcrypto.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业翻译或批量转载的授权及报价待确认。"
+    },
+    {
+      "id": "blockonomi",
+      "name": "Blockonomi",
+      "category": "加密资产",
+      "url": "https://blockonomi.com/feed/",
+      "site": "https://blockonomi.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商业复用须取得 Kooc Media 的书面许可，价格未公布。",
+      "termsUrl": "https://blockonomi.com/terms-conditions/"
+    },
+    {
+      "id": "glassnode",
+      "name": "Glassnode Insights",
+      "category": "加密资产",
+      "url": "https://research.glassnode.com/rss/",
+      "site": "https://research.glassnode.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "博客文章的商业授权和报价待确认。链上数据订阅另行计价。"
+    },
+    {
+      "id": "nowpayments",
+      "name": "NOWPayments 博客",
+      "category": "加密资产",
+      "url": "https://nowpayments.io/blog/feed",
+      "site": "https://nowpayments.io/blog",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "博客文章及研究报告的商业分发许可和报价待确认。"
+    },
+    {
+      "id": "cryptoslate",
+      "name": "CryptoSlate",
+      "category": "加密资产",
+      "url": "https://cryptoslate.com/feed/",
+      "site": "https://cryptoslate.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "crypto-news",
+      "name": "crypto.news",
+      "category": "加密资产",
+      "url": "https://crypto.news/feed/",
+      "site": "https://crypto.news/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "the-block",
+      "name": "The Block",
+      "category": "加密资产",
+      "url": "https://www.theblock.co/rss.xml",
+      "site": "https://www.theblock.co/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "chaincatcher",
+      "name": "ChainCatcher 链捕手",
+      "category": "加密资产",
+      "url": "https://www.chaincatcher.com/rss/clist",
+      "site": "https://www.chaincatcher.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "wu-blockchain",
+      "name": "吴说区块链 · 英文通讯",
+      "category": "加密资产",
+      "url": "https://wublock.substack.com/feed",
+      "site": "https://wublock.substack.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "nyt-business",
+      "name": "纽约时报 · 商业",
+      "category": "财经市场",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+      "site": "https://www.nytimes.com/section/business",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "google-ai",
+      "name": "Google · AI",
+      "category": "科技与 AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "site": "https://blog.google/innovation-and-ai/technology/ai/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "category": "科技与 AI",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "site": "https://deepmind.google/blog/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "semianalysis",
+      "name": "SemiAnalysis",
+      "category": "科技与 AI",
+      "url": "https://newsletter.semianalysis.com/feed",
+      "site": "https://semianalysis.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "testingcatalog",
+      "name": "TestingCatalog",
+      "category": "科技与 AI",
+      "url": "https://www.testingcatalog.com/rss/",
+      "site": "https://www.testingcatalog.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects · Nathan Lambert",
+      "category": "科技与 AI",
+      "url": "https://www.interconnects.ai/feed",
+      "site": "https://www.interconnects.ai/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "oneusefulthing",
+      "name": "One Useful Thing · Ethan Mollick",
+      "category": "科技与 AI",
+      "url": "https://www.oneusefulthing.org/feed",
+      "site": "https://www.oneusefulthing.org/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "kpler",
+      "name": "Kpler 市场博客",
+      "category": "财经市场",
+      "url": "https://www.kpler.com/blog/rss.xml",
+      "site": "https://www.kpler.com/blog",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "市场博客文章的商业复用授权和报价待确认。数据产品另行计价。"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs 博客",
+      "category": "科技与 AI",
+      "url": "https://elevenlabs.io/blog/rss.xml",
+      "site": "https://elevenlabs.io/blog",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "eba-news",
+      "name": "欧洲银行管理局 · 公告",
+      "category": "财经市场",
+      "url": "https://www.eba.europa.eu/news-press/news/rss.xml",
+      "site": "https://www.eba.europa.eu/news-press",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "除另有注明，EBA 自有材料注明来源即可复制。第三方内容另核许可。",
+      "termsUrl": "https://www.eba.europa.eu/find-out-about-us/legal-notice"
+    },
+    {
+      "id": "forbes-business",
+      "name": "Forbes · 商业",
+      "category": "财经市场",
+      "url": "https://www.forbes.com/business/feed/",
+      "site": "https://www.forbes.com/business/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "企业供稿及商业再发布向 Forbes 内容合作团队询价。",
+      "termsUrl": "https://www.forbes.com/connect/content-partnerships/"
+    },
+    {
+      "id": "bitgo",
+      "name": "BitGo · 投资者公告",
+      "category": "加密资产",
+      "url": "https://investors.bitgo.com/rss/pressrelease.aspx",
+      "site": "https://investors.bitgo.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "投资者公告的商业再分发授权和报价待确认。"
+    },
+    {
+      "id": "farside",
+      "name": "Farside Investors · 不定期文章",
+      "category": "加密资产",
+      "url": "https://farside.co.uk/feed/",
+      "site": "https://farside.co.uk/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "文章的商用授权和报价待确认。本站接入的是博客文章。"
+    },
+    {
+      "id": "bitcoin-magazine",
+      "name": "Bitcoin Magazine",
+      "category": "加密资产",
+      "url": "https://bitcoinmagazine.com/feed",
+      "site": "https://bitcoinmagazine.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "swyx",
+      "name": "Latent Space · swyx",
+      "category": "科技与 AI",
+      "url": "https://www.latent.space/feed",
+      "site": "https://www.latent.space/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "dair",
+      "name": "DAIR.AI · AI Papers",
+      "category": "科技与 AI",
+      "url": "https://nlp.elvissaravia.com/feed",
+      "site": "https://nlp.elvissaravia.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan Paul · AI 通讯",
+      "category": "科技与 AI",
+      "url": "https://www.rohan-paul.com/feed",
+      "site": "https://www.rohan-paul.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "anndy",
+      "name": "Anndy Lian",
+      "category": "加密资产",
+      "url": "https://anndy.com/feed/",
+      "site": "https://anndy.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "baoyu",
+      "name": "宝玉的博客",
+      "category": "科技与 AI",
+      "url": "https://baoyu.io/feed.xml",
+      "site": "https://baoyu.io/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "slowmist",
+      "name": "慢雾 · 余弦团队博客",
+      "category": "加密资产",
+      "url": "https://slowmist.medium.com/feed",
+      "site": "https://slowmist.medium.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    },
+    {
+      "id": "yahoo-index",
+      "name": "Yahoo Finance · 标普 500 相关新闻",
+      "category": "财经市场",
+      "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US",
+      "site": "https://finance.yahoo.com/quote/%5EGSPC/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 原样展示须署名、链接原文，不得插入广告。批量商用另核授权和报价。",
+      "termsUrl": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html"
+    },
+    {
+      "id": "yahoo-tw",
+      "name": "Yahoo 股市 · 台湾财经",
+      "category": "财经市场",
+      "url": "https://tw.stock.yahoo.com/rss?category=news",
+      "site": "https://tw.stock.yahoo.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "RSS 原样展示须署名、链接原文，不得插入广告。批量商用另核授权和报价。",
+      "termsUrl": "https://legal.yahoo.com/tw/zh-hant/yahoo/terms/otos/index.html"
+    },
+    {
+      "id": "wolfden",
+      "name": "The Wolf Den · Scott Melker",
+      "category": "加密资产",
+      "url": "https://thewolfden.substack.com/feed",
+      "site": "https://thewolfden.substack.com/",
+      "scope": "延伸订阅",
+      "accessPrice": "免费（无需账号）",
+      "reuse": "商用授权和报价待确认。"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "OpenAI Help Center",
+      "reason": "样本链接是帮助中心文章。看板接入同公司的新闻编辑部订阅，未核实帮助中心的公开更新流。"
+    },
+    {
+      "name": "The Information",
+      "reason": "官方帮助中心说明 RSS 随付费会员提供。"
+    },
+    {
+      "name": "Reliance Jio",
+      "reason": "样本链接是官方 CDN 上的单份文件，未核实该公告系列的公开订阅。"
+    },
+    {
+      "name": "Reuters 路透",
+      "reason": "已核实企业供稿入口 Reuters Connect；未核实与样本相符且可免费直连的现行文字新闻订阅。"
+    },
+    {
+      "name": "Financial Insight Zambia",
+      "reason": "样本所在新站未返回 RSS；旧站最后一条可见于 2024 年 12 月。"
+    },
+    {
+      "name": "XT、Upbit 公告",
+      "reason": "样本是交易平台公告网页，未核实相应栏目可直接读取的官方 RSS。"
+    },
+    {
+      "name": "FBI IC3",
+      "reason": "样本是互联网犯罪投诉中心的公共警示，未核实该栏目公开 RSS。"
+    },
+    {
+      "name": "Bitget 公告",
+      "reason": "官方新闻 RSS 合作说明要求联系团队申请；未核实样本公告栏目的公开订阅。"
+    },
+    {
+      "name": "央视",
+      "reason": "测试的央视英语 RSS 没有文章，未核实样本所属央视中文新闻栏目的免费直连源。"
+    },
+    {
+      "name": "CryptoQuant",
+      "reason": "研究博客的候选入口未返回公开 XML；官方链上数据另有 API 与订阅方案。"
+    },
+    {
+      "name": "CNN",
+      "reason": "官方国际新闻旧 RSS 最新可见条目为 2023 年 4 月，未列作当前新闻源。"
+    },
+    {
+      "name": "Watcher.Guru、BNB Chain、Mistral AI",
+      "reason": "测试的官网订阅地址返回普通网页或 404，未核实可直接读取的新闻流。"
+    },
+    {
+      "name": "Cointelegraph 中文",
+      "reason": "中文订阅接口返回 HTTP 410，已接入可用的英文源。"
+    },
+    {
+      "name": "Dogecoin Foundation",
+      "reason": "官方开发博客的 RSS 最新条目为 2025 年 4 月。"
+    },
+    {
+      "name": "其他 KOL 社交账号",
+      "reason": "订阅目录包含已核实的同名作者通讯和机构博客。其他公开样本仅核实到社交账号，未确认对应的官方 RSS。"
+    },
+    {
+      "name": "华盛顿邮报",
+      "reason": "官方 RSS 可免费读取，条款要求提供登记信息并禁止存档。本看板采用匿名读取与本地缓存。",
+      "termsUrl": "https://www.washingtonpost.com/discussions/2021/01/01/rss-terms-service/"
+    }
+  ]
+}
