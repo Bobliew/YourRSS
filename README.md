@@ -2,6 +2,24 @@
 
 YourRSS is a local RSS and Atom reader for people and agents. One Rust executable includes a responsive Chinese-language newsroom, a versioned JSON API, a command-line client and a Model Context Protocol (MCP) server. All four interfaces read the same SQLite database. Each article carries its publisher's original URL, source ID and publication time when available.
 
+## Dashboard tour
+
+**News inbox.** Filter stories by topic or publisher. This cloud session had an empty cache after its first refresh.
+
+<img src="docs/screenshots/news.png" alt="News inbox in the Chinese dashboard" width="900">
+
+**Mobile inbox.** On a phone, the topic and source filters sit above the story list.
+
+<img src="docs/screenshots/mobile.png" alt="Mobile inbox in the Chinese dashboard" width="320">
+
+**Source directory.** Inspect each channel’s category, fetch status and article count.
+
+<img src="docs/screenshots/sources.png" alt="Source directory in the Chinese dashboard" width="900">
+
+**Agent setup.** Copy the generated MCP configuration to connect an agent to the same local news database.
+
+<img src="docs/screenshots/agents.png" alt="Agent setup in the Chinese dashboard" width="900">
+
 ## Run locally
 
 Install Rust 1.93 or later, then run these commands from this directory.
