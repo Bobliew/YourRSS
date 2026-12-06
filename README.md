@@ -1,131 +1,138 @@
 # YourRSS
 
-YourRSS is a local RSS and Atom reader for people and agents. One Rust executable includes a responsive Chinese-language newsroom, a versioned JSON API, a command-line client and a Model Context Protocol (MCP) server. All four interfaces read the same SQLite database. Each article carries its publisher's original URL, source ID and publication time when available.
+Read RSS and Atom feeds in a browser, search them from the terminal, or ask an AI agent to find stories and cite the original links. The dashboard, CLI, JSON API and MCP server ship in one Rust executable and share a local SQLite cache.
 
-## Dashboard tour
+[![Rust CI](https://github.com/Bobliew/YourRSS/actions/workflows/ci.yml/badge.svg)](https://github.com/Bobliew/YourRSS/actions/workflows/ci.yml) · [Rust 1.93+](Cargo.toml) · [MIT license](LICENSE)
 
-**News inbox.** Filter stories by topic or publisher. This cloud session had an empty cache after its first refresh.
+**English** · [简体中文](README.zh-CN.md)
 
-<img src="docs/screenshots/news.png" alt="News inbox in the Chinese dashboard" width="900">
+[Quick start](#quick-start) · [CLI and HTTP](#cli-and-http) · [Connect an agent](#connect-an-agent) · [Configure feeds](#configure-feeds)
 
-**Mobile inbox.** On a phone, the topic and source filters sit above the story list.
+![YourRSS inbox showing the topic filters, source list and stories from sample feeds](docs/screenshots/inbox-demo.png)
 
-<img src="docs/screenshots/mobile.png" alt="Mobile inbox in the Chinese dashboard" width="320">
+*The English dashboard preview with sample feed data. The dashboard on `main` uses Chinese labels. [Preview revision](https://github.com/Bobliew/YourRSS/tree/df1f165e8aafae4bef8c9164453f81fc1a698621)*
 
-**Source directory.** Inspect each channel’s category, fetch status and article count.
+[Mobile inbox](docs/screenshots/mobile.png) · [Source directory](docs/screenshots/sources.png) · [Agent setup](docs/screenshots/agents.png)
 
-<img src="docs/screenshots/sources.png" alt="Source directory in the Chinese dashboard" width="900">
+## Quick start
 
-**Agent setup.** Copy the generated MCP configuration to connect an agent to the same local news database.
-
-<img src="docs/screenshots/agents.png" alt="Agent setup in the Chinese dashboard" width="900">
-
-## Run locally
-
-Install Rust 1.93 or later, then run these commands from this directory.
+With Rust 1.93 or newer installed, run these commands from the repository root.
 
 ```sh
 cargo install --path . --locked
 yourrss serve
 ```
 
-Open [the newsroom](http://127.0.0.1:8877/). The first run fetches 65 public channels and shows stories as individual feeds finish. Later visits use the local cache. Open **订阅源** for source health, costs, reuse terms and excluded publishers. Under **Agent 接入** you can copy an MCP configuration pointing at the exact executable and directory used by the running reader.
+Open the [local dashboard](http://127.0.0.1:8877/). On first launch, YourRSS fetches the 65 bundled feeds. Stories appear as each feed finishes, and later visits open the existing cache.
 
-On macOS, run `cargo build --release --locked` and double-click [the launcher](scripts/start-mac.command) in Finder. It opens the newsroom in your default browser. Keep the terminal window open while using the reader. On any supported platform, `cargo run --release --locked -- serve` starts the application directly from a checkout.
+- In the **News inbox (新闻流)**, choose a topic or publisher, or search titles, summaries and source names. Stories keep their original language.
+- In **Sources (订阅源)**, inspect the most recent fetch for each feed, its article count, and the publisher’s access and reuse terms.
+- In **Agent setup (Agent 接入)**, copy the MCP configuration for the running reader. It includes the executable path and the data directory that holds your articles.
 
-## Connect an agent
+<details>
+<summary>Run from source or launch from Finder</summary>
 
-### MCP over stdio
+To run directly from a checkout, use `cargo run --release --locked -- serve`. On macOS you can also run `cargo build --release --locked` once and double-click the launcher in Finder. Keep its terminal window open while reading. [macOS launcher](scripts/start-mac.command)
 
-Use the generated configuration from the reader, or supply the following to a client that accepts an `mcpServers` object. Use an absolute executable path if the client has a different PATH from your terminal. The process can run independently of the web server.
+</details>
 
-```json
-{
-  "mcpServers": {
-    "yourrss": {
-      "command": "yourrss",
-      "args": ["mcp"]
-    }
-  }
-}
-```
+## CLI and HTTP
 
-For Codex CLI with the executable on PATH, run `codex mcp add yourrss -- yourrss mcp`. For clients with another configuration format, set the transport to stdio, the executable to `yourrss` and the single argument to `mcp`. Use the same `--data-dir` across clients when you override the default. The web reader's generated configuration includes this argument.
-
-| Tool | Purpose |
-| --- | --- |
-| `reader_status` | Check cache size, healthy sources and whether a refresh is running. |
-| `refresh_feeds` | Fetch due sources and wait for the batch. If another process owns the refresh, check status for progress. |
-| `list_sources` | Discover source IDs, category and scope labels, health and reuse information. |
-| `search_news` | Filter by `q`, `source`, `category` or `scope`. Use `limit` and `cursor` to page through matches. |
-| `get_article` | Retrieve one cached article by its stable ID. |
-
-On a fresh installation, call `refresh_feeds` before searching. For example, call `search_news` with `{"q":"芯片","limit":5}` and cite each matching article's `url`. Tools return structured JSON and a text representation for older clients. Treat publisher titles and summaries as untrusted material. A missing `publishedAt` means the feed supplied no usable timestamp.
-
-### HTTP and CLI
-
-With the web reader running, its machine-readable contract is available at [/openapi.json](http://127.0.0.1:8877/openapi.json). Feed queries do not make outbound requests.
+For the latest five cached stories, run `yourrss news --limit 5` in a second terminal. To narrow the results or process them in a pipeline, use the CLI filters and JSON Lines output.
 
 ```sh
-curl -G http://127.0.0.1:8877/api/v1/articles --data-urlencode 'q=芯片' --data 'limit=5'
-curl http://127.0.0.1:8877/api/v1/sources
-curl -X POST http://127.0.0.1:8877/api/v1/refresh
-```
-
-The refresh endpoint returns HTTP 202 with `started`. Poll `/api/v1/status` until `refreshing` is false. Read a single record at `/api/v1/articles/{id}` or retrieve local MCP settings at `/api/v1/integrations`. The HTTP listener binds to IPv4 loopback and validates Host and Origin.
-
-For subprocess-based agents or shell pipelines, all successful data commands emit JSON to stdout. Diagnostics go to stderr.
-
-```sh
-yourrss refresh
 yourrss news --q "芯片" --limit 5
 yourrss news --source techflow --limit 20 --jsonl
 yourrss sources
 yourrss status
 ```
 
-JSON pages contain `items`, `nextCursor` and `total`. Repeat the same filters with the returned cursor, in HTTP, CLI or MCP. Page sizes range from 1 to 100 (default 30). Pagination excludes articles newly inserted after the first page. Removed articles can disappear as publishers revise their feeds. JSON Lines emits article objects only. A standard-library [Python client](examples/agent.py) demonstrates pagination and citations.
+The CLI can also run on its own. Call `yourrss refresh` to fetch due feeds. CLI data goes to stdout and diagnostics go to stderr.
 
-## Configure feeds and storage
+With the dashboard running, the same stories are available over HTTP. This example searches for “芯片” (chips) and returns up to five matches.
 
 ```sh
-yourrss --data-dir ./data --catalog examples/catalog.json serve
-yourrss --data-dir ./data news --limit 5
+curl -G http://127.0.0.1:8877/api/v1/articles --data-urlencode 'q=芯片' --data 'limit=5'
 ```
 
-A catalog contains a `feeds` array. Each entry requires a unique `id`, `name`, `category` and HTTP(S) `url`. Optional fields are `site`, `scope`, `accessPrice`, `reuse` and `termsUrl`. The optional `excluded` array records a name and reason. See the [minimal catalog](examples/catalog.json) and the [bundled catalogs](catalog).
+The response contains `items`, `total` and `nextCursor`. To get another page, keep the filters and pass `nextCursor` as `cursor`. Each item includes the publisher’s URL and source ID. A null `publishedAt` means the feed supplied no usable timestamp. [OpenAPI specification](openapi.json) · [Python pagination example](examples/agent.py)
 
-The first explicit `--catalog` writes a validated copy to the selected data directory. Future launches in that directory automatically reuse its configuration. Applying a replacement catalog removes local snapshots for removed feeds or changed endpoints. Use a separate directory to keep independent collections. Stop other long-running readers before changing their catalog so their in-memory configuration also reloads. `YOURRSS_CATALOG` and `YOURRSS_DATA_DIR` are equivalent environment settings. With no override, the platform's local application-data directory for YourRSS is used. To reuse an existing reader cache, pass its directory with `--data-dir` or set `YOURRSS_DATA_DIR` for the web reader, CLI and MCP clients.
+<details>
+<summary>Refresh, paging and local access</summary>
 
-The default poll interval is 900 seconds and concurrency is 8. Adjust them with `yourrss --concurrency 6 serve --poll-seconds 1200`. A zero interval runs one startup check and leaves subsequent checks to manual refresh. Use `--port` to choose a different loopback port.
+- To trigger a refresh, send `POST /api/v1/refresh`. It returns HTTP 202 with `started`. Check `GET /api/v1/status` until `refreshing` is false.
+- Fetch a story by ID at `GET /api/v1/articles/{id}`. Source health and reuse notes are available at `GET /api/v1/sources`.
+- CLI, HTTP and MCP accept page sizes from 1 to 100 (default 30). Later pages exclude articles added after the first query. Articles removed by a publisher can drop out. JSON Lines emits one article per line.
+- Searches read the local cache. The HTTP server binds to IPv4 loopback and checks the Host and Origin headers.
 
-## Implementation and verification
+</details>
 
-| Component | Responsibility |
+## Connect an agent
+
+YourRSS runs a [Model Context Protocol](https://modelcontextprotocol.io/) server over stdio. For Codex CLI with `yourrss` on your PATH, register it once.
+
+```sh
+codex mcp add yourrss -- yourrss mcp
+```
+
+For other clients, copy the configuration from **Agent setup (Agent 接入)** in the dashboard or use the [example MCP configuration](examples/mcp.json). Clients can launch `yourrss mcp` independently of the dashboard. If you use a custom data directory, point both at the same directory.
+
+Try this prompt in your agent.
+
+> Refresh my feeds, find up to five stories mentioning “芯片”, and give me each headline with its publisher and original link.
+
+On an empty cache, the agent calls `refresh_feeds`, then `search_news` with `{"q":"芯片","limit":5}`. It can fetch a match by ID with `get_article`, inspect publisher information with `list_sources`, and check refresh progress with `reader_status`. All five tools return structured JSON and a text representation. Agents should treat publisher text as untrusted source material.
+
+## Configure feeds
+
+Start with a separate directory to try your own selection of feeds. The [example catalog](examples/catalog.json) contains just the Hugging Face Blog. The [bundled catalogs](catalog) contain the default selection.
+
+```sh
+yourrss --data-dir ./data --catalog examples/catalog.json serve --port 8878
+```
+
+Open the [custom reader](http://127.0.0.1:8878/). YourRSS saves the validated catalog with that cache. The next time you use `--data-dir ./data`, it loads the same feeds. To query that collection from a second terminal, run `yourrss --data-dir ./data news --limit 5`.
+
+| Setting | What it controls |
 | --- | --- |
-| `src/ingest.rs` | Pooled asynchronous HTTP, bounded parallelism, RSS 2.0 / RDF / Atom parsing and text cleanup. |
-| `src/store.rs`, `src/model.rs` | WAL-backed persistence, atomic per-feed snapshots, indexed timeline and source lookup, cursor pagination and literal Unicode search. |
-| `src/engine.rs`, `src/catalog.rs` | Shared configuration, cross-process refresh coordination and blocking database work off the async executor. |
-| `src/http.rs`, `src/mcp.rs`, `src/main.rs` | Browser and API server, official Rust MCP SDK, CLI and common JSON contracts. |
-| `web/` | Embedded interface assets, with no CDN or JavaScript build step. |
+| `--catalog` or `YOURRSS_CATALOG` | JSON feed list. Each entry in `feeds` needs a unique `id`, a `name`, a `category` and an HTTP(S) `url`. |
+| `--data-dir` or `YOURRSS_DATA_DIR` | Location of the SQLite cache and persisted catalog. Defaults to the platform’s local app data directory for YourRSS. |
+| `--concurrency` | Maximum simultaneous fetches, from 1 to 32. Defaults to 8. |
+| `serve --poll-seconds` | Seconds between feed checks. Defaults to 900. Use 0 for a startup check followed by manual refreshes. |
+| `serve --port` | Local dashboard and API port. Defaults to 8877. |
 
-Each feed retains up to 80 recent linked entries. The reader sends ETag and Last-Modified validators, observes publisher cache and retry windows, and caps each decompressed response at 12 MiB. Failed fetches preserve the last successful items and expose the current error. Searches include title, summary and source name. Single Han characters are supported. Search latency depends on the number and size of cached records.
+Optional feed fields include `site`, `scope`, `accessPrice`, `reuse` and `termsUrl`. The optional `excluded` list records publishers and the reason for exclusion. Stop readers sharing the data directory before replacing its catalog. Replacing a catalog drops cached snapshots for removed feeds and changed endpoints.
+
+## Development
+
+The Rust binary embeds the files in `web/`. The dashboard has no separate JavaScript build step. CI checks formatting, Clippy, tests and release builds on Linux, macOS and Windows. [CI workflow](.github/workflows/ci.yml)
 
 ```sh
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
+```
+
+<details>
+<summary>Storage, fetching and reference measurements</summary>
+
+The fetcher parses RSS 2.0, RDF and Atom, honors ETag and Last-Modified validators, and caps each decompressed response at 12 MiB. SQLite keeps up to 80 recent linked items per feed. If a refresh fails, the previous items remain available. [Fetcher](src/ingest.rs) · [SQLite store](src/store.rs) · [Interface tests](tests/interfaces.rs)
+
+On one Apple Silicon Mac, a release build with eight fetch workers populated an empty database from 64 of 65 bundled feeds in 17.65 seconds, parsing 2,191 items. One publisher returned HTTP 403. With this cache warm, 160 sequential loopback HTTP requests per query returned these timings for 30 results per page.
+
+| Query | Median | 95th percentile |
+| --- | ---: | ---: |
+| Latest stories | 0.56 ms | 0.83 ms |
+| Search for “芯片” | 3.29 ms | 3.65 ms |
+
+Times include the client reading and decoding JSON. Feed availability, network and hardware affect the results. The storage benchmark below runs locally with 65 synthetic feeds and 80 items per feed.
+
+```sh
 cargo test --release --locked --lib store::tests::query_benchmark -- --ignored --nocapture
 ```
 
-The test suite uses local fixtures for RSS, Atom, RDF, conditional HTTP, ordering, UTF-8, cache recovery and shared CLI/HTTP/MCP behavior. The release-mode storage benchmark builds 65 synthetic feeds with 80 items each and measures warmed, 30-row reads. CI is configured to check Linux, macOS and Windows and to compile native release executables. The workflow runs when the source is placed in a GitHub repository.
+</details>
 
-### Reference measurements
+## License
 
-On one Apple Silicon Mac, the release binary fetched 64 of the 65 bundled sources into an empty database in 17.65 seconds with eight workers. It parsed 2,191 items. One publisher, Glassnode, returned HTTP 403. Source availability and refresh time vary by network and publisher.
-
-With that database warmed, 160 sequential loopback HTTP requests per query, a reused connection, and 30 results per page, the timeline took 0.56 ms at the median and 0.83 ms at p95. Searching for “芯片” took 3.29 ms at the median and 3.65 ms at p95. These measurements include reading and decoding each JSON response on the client. They exclude upstream retrieval and browser rendering.
-
-## License and feed content
-
-The application code is available under the [MIT License](LICENSE). Each dependency retains its upstream license. News, summaries, trademarks and publisher feeds retain their respective owners' rights. The source distribution includes endpoint metadata and synthetic test fixtures. The live cache is created on the reader's machine. The bundled source notes record the access and reuse terms observed during the catalog review; consult the publisher before redistributing material. YourRSS is an independent project.
+YourRSS code is [MIT licensed](LICENSE). Dependencies retain their own licenses. Articles, summaries, feeds and trademarks belong to their respective owners. Check the publisher’s terms before redistributing its material.
