@@ -1,6 +1,8 @@
 # YourRSS
 
-YourRSS is a local RSS and Atom reader for people and agents. One Rust executable includes a responsive Chinese-language newsroom, a versioned JSON API, a command-line client and a Model Context Protocol (MCP) server. All four interfaces read the same SQLite database. Each article carries its publisher's original URL, source ID and publication time when available.
+English · [简体中文](README.zh-CN.md)
+
+YourRSS is a local RSS and Atom reader for people and agents. One Rust executable includes a responsive bilingual newsroom, a versioned JSON API, a command-line client and a Model Context Protocol (MCP) server. All four interfaces read the same SQLite database. Each article carries its publisher's original URL, source ID and publication time when available.
 
 ## Dashboard tour
 
@@ -29,7 +31,7 @@ cargo install --path . --locked
 yourrss serve
 ```
 
-Open [the newsroom](http://127.0.0.1:8877/). The first run fetches 65 public channels and shows stories as individual feeds finish. Later visits use the local cache. Open **订阅源** for source health, costs, reuse terms and excluded publishers. Under **Agent 接入** you can copy an MCP configuration pointing at the exact executable and directory used by the running reader.
+Open [the newsroom](http://127.0.0.1:8877/). The first run fetches 65 public channels and shows stories as individual feeds finish. Later visits use the local cache. Select **English** in the dashboard header to switch languages. The browser remembers your choice. Feed titles and publisher content stay in their original language. Open **Sources** for source health, costs, reuse terms and excluded publishers. Under **Agent setup** you can copy an MCP configuration pointing at the exact executable and directory used by the running reader.
 
 On macOS, run `cargo build --release --locked` and double-click [the launcher](scripts/start-mac.command) in Finder. It opens the newsroom in your default browser. Keep the terminal window open while using the reader. On any supported platform, `cargo run --release --locked -- serve` starts the application directly from a checkout.
 
